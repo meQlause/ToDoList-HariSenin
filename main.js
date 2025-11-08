@@ -1,35 +1,15 @@
-let todos = [
-  {
-    text: "Meeting dengan tim marketing",
-    completed: false,
-    dateTime: "2025-11-10T10:00",
-    priority: "high",
-  },
-  {
-    text: "Review laporan keuangan Q3",
-    completed: true,
-    dateTime: "2025-11-07T14:00",
-    priority: "medium",
-  },
-  {
-    text: "Belanja kebutuhan bulanan",
-    completed: false,
-    dateTime: "2025-11-05T18:00",
-    priority: "low",
-  },
-  {
-    text: "Bayar tagihan listrik dan internet",
-    completed: false,
-    dateTime: "2025-11-08T09:00",
-    priority: "high",
-  },
-  {
-    text: "Belajar JavaScript advanced",
-    completed: false,
-    dateTime: "2025-11-12T20:00",
-    priority: "medium",
-  },
-];
+let todos = [];
+
+function saveTodos() {
+  localStorage.setItem("todos", JSON.stringify(todos));
+}
+
+function loadTodos() {
+  const saved = localStorage.getItem("todos");
+  if (saved) {
+    todos = JSON.parse(saved);
+  }
+}
 
 function formatDateTime(dateTimeStr) {
   if (!dateTimeStr) return "";
@@ -77,42 +57,37 @@ function render() {
         const priorityClass = `priority-${todo.priority}`;
 
         return `
-                  <li class="todo-item ${completedClass} ${overdueClass} ${priorityClass}">
-                      <div class="todo-header">
-                          <input type="checkbox" class="checkbox" ${
-                            todo.completed ? "checked" : ""
-                          } 
-                                 onchange="toggleTodo(${index})">
-                          <span class="todo-text">${todo.text}</span>
-                      </div>
-                      <div class="todo-details">
-                          ${
-                            todo.dateTime
-                              ? `
-                              <div class="detail-item">
-                                  📅 ${formatDateTime(todo.dateTime)}
-                              </div>
-                          `
-                              : ""
-                          }
-                          <div class="detail-item">
-                              <span class="priority-badge priority-${
-                                todo.priority
-                              }">
-                                  ${getPriorityText(todo.priority)}
-                              </span>
-                          </div>
-                          ${
-                            overdue
-                              ? '<span class="overdue-badge">OVERDUE</span>'
-                              : ""
-                          }
-                      </div>
-                      <div class="todo-footer">
-                          <button class="btn-delete" onclick="deleteTodo(${index})">Hapus</button>
-                      </div>
-                  </li>
-              `;
+          <li class="todo-item ${completedClass} ${overdueClass} ${priorityClass}">
+              <div class="todo-header">
+                  <input type="checkbox" class="checkbox" ${
+                    todo.completed ? "checked" : ""
+                  } onchange="toggleTodo(${index})">
+                  <span class="todo-text">${todo.text}</span>
+              </div>
+              <div class="todo-details">
+                  ${
+                    todo.dateTime
+                      ? `<div class="detail-item">📅 ${formatDateTime(
+                          todo.dateTime
+                        )}</div>`
+                      : ""
+                  }
+                  <div class="detail-item">
+                      <span class="priority-badge priority-${todo.priority}">
+                          ${getPriorityText(todo.priority)}
+                      </span>
+                  </div>
+                  ${
+                    overdue
+                      ? '<span class="overdue-badge">OVERDUE</span>'
+                      : ""
+                  }
+              </div>
+              <div class="todo-footer">
+                  <button class="btn-delete" onclick="deleteTodo(${index})">Hapus</button>
+              </div>
+          </li>
+        `;
       })
       .join("");
     deleteAllBtn.style.display = "block";
@@ -130,11 +105,12 @@ function addTodo() {
 
   if (text) {
     todos.push({
-      text: text,
+      text,
       completed: false,
-      dateTime: dateTime,
-      priority: priority,
+      dateTime,
+      priority,
     });
+    saveTodos(); 
     input.value = "";
     dateTimeInput.value = "";
     priorityInput.value = "medium";
@@ -144,17 +120,20 @@ function addTodo() {
 
 function toggleTodo(index) {
   todos[index].completed = !todos[index].completed;
+  saveTodos(); 
   render();
 }
 
 function deleteTodo(index) {
   todos.splice(index, 1);
+  saveTodos(); 
   render();
 }
 
 function deleteAll() {
   if (confirm("Yakin ingin menghapus semua tugas?")) {
     todos = [];
+    saveTodos(); 
     render();
   }
 }
@@ -166,3 +145,6 @@ document.getElementById("todoInput").addEventListener("keypress", function (e) {
 });
 
 setInterval(render, 60000);
+
+loadTodos(); 
+render();
