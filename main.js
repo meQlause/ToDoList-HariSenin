@@ -119,6 +119,25 @@ function render() {
   }
 }
 
+function addTodo(input, dateTimeInput, priorityInput) {
+  const text = input.value.trim();
+  const dateTime = dateTimeInput.value;
+  const priority = priorityInput.value;
+
+  if (text) {
+    todos.push({
+      text: text,
+      completed: false,
+      dateTime: dateTime,
+      priority: priority,
+    });
+    input.value = "";
+    dateTimeInput.value = "";
+    priorityInput.value = "medium";
+    render();
+  }
+}
+
 function toggleTodo(index) {
   todos[index].completed = !todos[index].completed;
 }
@@ -132,4 +151,3 @@ function deleteAll() {
     todos = [];
   }
 }
-
