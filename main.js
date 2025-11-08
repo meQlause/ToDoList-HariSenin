@@ -119,7 +119,11 @@ function render() {
   }
 }
 
-function addTodo(input, dateTimeInput, priorityInput) {
+function addTodo() {
+  const input = document.getElementById("todoInput");
+  const dateTimeInput = document.getElementById("dateTimeInput");
+  const priorityInput = document.getElementById("priorityInput");
+
   const text = input.value.trim();
   const dateTime = dateTimeInput.value;
   const priority = priorityInput.value;
@@ -140,14 +144,25 @@ function addTodo(input, dateTimeInput, priorityInput) {
 
 function toggleTodo(index) {
   todos[index].completed = !todos[index].completed;
+  render();
 }
 
 function deleteTodo(index) {
   todos.splice(index, 1);
+  render();
 }
 
 function deleteAll() {
   if (confirm("Yakin ingin menghapus semua tugas?")) {
     todos = [];
+    render();
   }
 }
+
+document.getElementById("todoInput").addEventListener("keypress", function (e) {
+  if (e.key === "Enter") {
+    addTodo();
+  }
+});
+
+setInterval(render, 60000);

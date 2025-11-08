@@ -10,6 +10,29 @@
     <div class="container">
       <h1>📝 To-Do List</h1>
 
+      <div class="input-section">
+        <div class="form-group">
+          <label>Tugas</label>
+          <input type="text" id="todoInput" placeholder="Masukkan tugas..." />
+        </div>
+
+        <div class="form-group">
+          <label>Tanggal & Waktu</label>
+          <input type="datetime-local" id="dateTimeInput" />
+        </div>
+
+        <div class="form-group">
+          <label>Prioritas</label>
+          <select id="priorityInput">
+            <option value="low">Rendah</option>
+            <option value="medium" selected>Sedang</option>
+            <option value="high">Tinggi</option>
+          </select>
+        </div>
+
+        <button class="btn-add" onclick="addTodo()">Tambah Tugas</button>
+      </div>
+
       <ul class="todo-list" id="todoList">
         <div class="empty-state">
           Belum ada tugas. Tambahkan tugas pertama Anda!
